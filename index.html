@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabinet Dentaire Dr. BOUCHELAGHEM El-Hocine — Chéraga</title>
+<meta name="description" content="Cabinet dentaire à Chéraga (Alger). Soins, implants, prothèses et chirurgie. Demande de rendez-vous par WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;color:#07232e;background:#fff}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2rem,8vw,3.4rem)}
+h2{font-size:1.8rem;margin-bottom:16px}
+h3{font-size:1.15rem;margin:20px 0 6px}
+section,header,footer{padding:40px max(20px,calc(50% - 440px))}
+header,footer{background:#07232e;color:#fff}
+header p{margin:14px 0 22px;max-width:36em}
+img{width:100%;height:240px;object-fit:cover;border-radius:140px 140px 8px 8px;margin-top:28px}
+a{color:inherit}
+.btn{display:inline-block;background:#0e7c86;color:#fff;border:0;border-radius:8px;padding:13px 20px;font:700 1rem Manrope,system-ui,sans-serif;text-decoration:none;margin:0 8px 8px 0;cursor:pointer}
+.alt{background:#eef7f7}
+ul{padding-left:20px}
+label{display:block;font-weight:700;margin-bottom:12px}
+input,select{display:block;width:100%;padding:12px;margin-top:4px;border:1px solid #9dbfc3;border-radius:8px;font:inherit;background:#fff;color:#07232e}
+form{max-width:480px}
+#msg{color:#a31d1d;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cabinet Dentaire<br>Dr. BOUCHELAGHEM El-Hocine</h1>
+  <p>Cabinet d’omnipratique à Chéraga (Alger) : des soins courants à la chirurgie buccale et à l’implantologie.</p>
+  <a class="btn" href="#rdv">Prendre rendez-vous</a>
+  <a class="btn" href="tel:+213774835325">0774 83 53 25</a>
+  <img src="https://images.pexels.com/photos/6809639/pexels-photo-6809639.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Soins dentaires">
+</header>
+
+<section>
+  <h2>Nos soins</h2>
+  <h3>Soins conservateurs et esthétiques</h3>
+  <ul><li>Restaurations aux composites</li><li>Endodontie mécanisée</li><li>Détartrage</li><li>Blanchiment</li><li>Appareils dentaires</li></ul>
+  <h3>Prothèse et implantologie</h3>
+  <ul><li>Pose d’implants</li><li>Couronnes et prothèses (céramique et zircone)</li></ul>
+  <h3>Chirurgie orale et parodontologie</h3>
+  <ul><li>Extractions simples et complexes</li><li>Dents de sagesse incluses ou enclavées</li><li>Résection apicale</li><li>Frénectomie (labiale et linguale)</li><li>Gingivectomie</li></ul>
+  <h3>Imagerie</h3>
+  <ul><li>Radiographie dentaire (RVG)</li></ul>
+</section>
+
+<section class="alt" id="rdv">
+  <h2>Demander un rendez-vous</h2>
+  <form id="f">
+    <label>Nom et prénom<input id="nom" required></label>
+    <label>Téléphone<input id="tel" type="tel" required></label>
+    <label>Soin<select id="soin"><option>Consultation</option><option>Détartrage</option><option>Blanchiment</option><option>Soin d’une carie</option><option>Implant</option><option>Couronne ou prothèse</option><option>Extraction</option><option>Appareil dentaire</option><option>Autre</option></select></label>
+    <label>Date souhaitée<input id="date" type="date" required></label>
+    <label>Heure souhaitée<select id="heure"></select></label>
+    <p id="msg" role="alert"></p>
+    <button class="btn">Envoyer par WhatsApp</button>
+    <p>WhatsApp s’ouvre avec votre message : appuyez sur Envoyer. Le rendez-vous est confirmé seulement après la réponse du cabinet.</p>
+  </form>
+</section>
+
+<section>
+  <h2>Horaires et accès</h2>
+  <p>Samedi à jeudi : 9h00 – 18h00<br>Vendredi : fermé</p>
+  <p><a href="https://maps.app.goo.gl/xayp6yuVajYnuD3X7">Voir sur Google Maps (Chéraga)</a></p>
+</section>
+
+<footer>
+  <a href="https://www.instagram.com/cabinet_dr.bouchelaghem">Instagram : @cabinet_dr.bouchelaghem</a><br>
+  <a href="tel:+213774835325">0774 83 53 25</a>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+for (let m = 540; m < 1080; m += 30) $("heure").add(new Option(pad(Math.floor(m / 60)) + ":" + pad(m % 60)));
+const t = new Date();
+$("date").min = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = $("date").value, h = $("heure").value;
+  if (new Date(d + "T00:00:00").getDay() === 5) { $("msg").textContent = "Le cabinet est fermé le vendredi. Choisissez un autre jour."; return; }
+  if (new Date(d + "T" + h) < new Date()) { $("msg").textContent = "Cette heure est déjà passée. Choisissez un autre créneau."; return; }
+  $("msg").textContent = "";
+  const texte = "Bonjour, je souhaite un rendez-vous.\nNom : " + $("nom").value + "\nTéléphone : " + $("tel").value + "\nSoin : " + $("soin").value + "\nDate : " + d.split("-").reverse().join("/") + " à " + h;
+  location.href = "https://wa.me/213774835325?text=" + encodeURIComponent(texte);
+});
+</script>
+</body>
+</html>
